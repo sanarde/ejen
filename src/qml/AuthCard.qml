@@ -27,27 +27,13 @@ Rectangle {
         width: parent.width - 48
         spacing: 16
 
-        RowLayout {
+        ColumnLayout {
             Layout.fillWidth: true
-            spacing: 16
+            spacing: 12
 
             DragHandler {
                 target: null
                 onActiveChanged: if (active) root.window.startSystemMove()
-            }
-
-            Rectangle {
-                implicitWidth: 44
-                implicitHeight: 44
-                radius: 22
-                color: Theme.primaryContainer
-
-                Icon {
-                    anchors.centerIn: parent
-                    name: "shield_person"
-                    filled: true
-                    color: Theme.onPrimaryContainer
-                }
             }
 
             Text {
@@ -58,18 +44,38 @@ Rectangle {
                 font.weight: Font.DemiBold
                 wrapMode: Text.WordWrap
             }
-        }
 
-        Text {
-            Layout.fillWidth: true
-            text: Agent.message
-            color: Theme.onSurfaceVariant
-            font.pixelSize: 15
-            wrapMode: Text.WordWrap
+            Text {
+                Layout.fillWidth: true
+                text: Agent.message
+                color: Theme.onSurfaceVariant
+                font.pixelSize: 15
+                wrapMode: Text.WordWrap
+            }
+
+            RowLayout {
+                visible: Agent.identities.length === 1
+                spacing: 8
+
+                Icon {
+                    name: "person"
+                    filled: true
+                    color: Theme.primary
+                    font.pixelSize: 20
+                }
+
+                Text {
+                    text: Agent.identities[0] ?? ""
+                    color: Theme.onSurface
+                    font.pixelSize: 15
+                    font.weight: Font.Medium
+                }
+            }
         }
 
         IdentitySelector {
             Layout.fillWidth: true
+            visible: Agent.identities.length > 1
             names: Agent.identities
             currentIndex: Agent.identityIndex
             onSelected: index => Agent.identityIndex = index
