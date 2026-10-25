@@ -8,7 +8,7 @@ Rectangle {
 
     implicitHeight: column.implicitHeight + 48
     radius: 28
-    color: Theme.surfaceHigh
+    color: Theme.surface
 
     ColumnLayout {
         id: column
@@ -17,7 +17,7 @@ Rectangle {
         width: parent.width - 48
         spacing: 16
 
-        ColumnLayout {
+        RowLayout {
             Layout.fillWidth: true
             spacing: 16
 
@@ -26,29 +26,36 @@ Rectangle {
                 onActiveChanged: if (active) root.window.startSystemMove()
             }
 
-            Icon {
-                Layout.alignment: Qt.AlignHCenter
-                name: "shield_person"
-                color: Theme.primary
-                font.pixelSize: 24
+            Rectangle {
+                implicitWidth: 44
+                implicitHeight: 44
+                radius: 22
+                color: Theme.primaryContainer
+
+                Icon {
+                    anchors.centerIn: parent
+                    name: "shield_person"
+                    filled: true
+                    color: Theme.onPrimaryContainer
+                }
             }
 
             Text {
                 Layout.fillWidth: true
                 text: Tr.t("Authentication required")
                 color: Theme.onSurface
-                font.pixelSize: 24
-                horizontalAlignment: Text.AlignHCenter
+                font.pixelSize: 22
+                font.weight: Font.DemiBold
                 wrapMode: Text.WordWrap
             }
+        }
 
-            Text {
-                Layout.fillWidth: true
-                text: Agent.message
-                color: Theme.onSurfaceVariant
-                font.pixelSize: 14
-                wrapMode: Text.WordWrap
-            }
+        Text {
+            Layout.fillWidth: true
+            text: Agent.message
+            color: Theme.onSurfaceVariant
+            font.pixelSize: 15
+            wrapMode: Text.WordWrap
         }
 
         IdentitySelector {
@@ -58,35 +65,28 @@ Rectangle {
             onSelected: index => Agent.identityIndex = index
         }
 
-        ColumnLayout {
+        PasswordField {
+            id: field
             Layout.fillWidth: true
-            spacing: 4
-
-            PasswordField {
-                id: field
-                Layout.fillWidth: true
-                enabled: Agent.prompt !== ""
-                echo: Agent.echo
-                error: Agent.failed
-                label: Agent.prompt.trim() === "Password:" || Agent.prompt === "" ? Tr.t("Password")
-                       : Agent.prompt.trim().replace(/:$/, "")
-                onEnabledChanged: if (enabled) {
-                    clear()
-                    focusInput()
-                }
-                onAccepted: Agent.respond(text)
+            enabled: Agent.prompt !== ""
+            echo: Agent.echo
+            error: Agent.failed
+            label: Agent.prompt.trim() === "Password:" || Agent.prompt === "" ? Tr.t("Password")
+                   : Agent.prompt.trim().replace(/:$/, "")
+            onEnabledChanged: if (enabled) {
+                clear()
+                focusInput()
             }
+            onAccepted: Agent.respond(text)
+        }
 
-            Text {
-                Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-                visible: Agent.failed
-                text: Tr.t("Authentication failed. Try again.")
-                color: Theme.onErrorContainer
-                font.pixelSize: 12
-                wrapMode: Text.WordWrap
-            }
+        Text {
+            Layout.fillWidth: true
+            visible: Agent.failed
+            text: Tr.t("Authentication failed. Try again.")
+            color: Theme.onErrorContainer
+            font.pixelSize: 14
+            wrapMode: Text.WordWrap
         }
 
         Text {
@@ -119,6 +119,7 @@ Rectangle {
 
             DialogButton {
                 text: Tr.t("Authenticate")
+                filled: true
                 enabled: field.enabled
                 onClicked: Agent.respond(field.text)
             }
