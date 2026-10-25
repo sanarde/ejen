@@ -52,9 +52,10 @@ SeuratClient::SeuratClient(QObject *parent)
 {
     qDBusRegisterMetaType<QMap<QString, uint>>();
     connect(&m_watcher, &QDBusServiceWatcher::serviceOwnerChanged, this, &SeuratClient::onOwnerChanged);
-    QDBusConnection::sessionBus().connect(QString::fromLatin1(service), QString::fromLatin1(objectPath),
-                                          QString::fromLatin1(interface), QStringLiteral("SchemeChanged"),
-                                          this, SLOT(onSchemeChanged(QMap<QString,uint>)));
+    if (!QDBusConnection::sessionBus().connect(QString::fromLatin1(service), QString::fromLatin1(objectPath),
+                                               QString::fromLatin1(interface), QStringLiteral("SchemeChanged"),
+                                               this, SLOT(onSchemeChanged(QMap<QString,uint>))))
+        qWarning("Cannot subscribe to Seurat scheme changes");
     fetch();
 }
 
