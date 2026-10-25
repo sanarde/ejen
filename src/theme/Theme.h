@@ -7,6 +7,7 @@
 
 #include "ColorSet.h"
 #include "Palettes.h"
+#include "SeuratClient.h"
 
 class Theme : public QObject
 {
@@ -89,6 +90,7 @@ private:
     const ColorSet &set() const;
 
     QList<PaletteData> m_palettes;
+    SeuratClient m_seurat;
     QString m_palette;
     Mode m_mode = System;
 };

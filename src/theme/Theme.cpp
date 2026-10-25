@@ -8,6 +8,7 @@ Theme::Theme(QObject *parent)
     : QObject(parent)
     , m_palettes(loadPalettes())
 {
+    connect(&m_seurat, &SeuratClient::changed, this, &Theme::changed);
     connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, [this] {
         if (m_mode == System)
             emit changed();
@@ -23,6 +24,8 @@ bool Theme::dark() const
 
 const ColorSet &Theme::set() const
 {
+    if (m_seurat.available())
+        return m_seurat.colors();
     for (const PaletteData &palette : m_palettes) {
         if (palette.id == m_palette)
             return dark() ? palette.dark : palette.light;
