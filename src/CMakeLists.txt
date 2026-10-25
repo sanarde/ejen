@@ -54,3 +54,7 @@ install(FILES
     ${PROJECT_SOURCE_DIR}/resources/icons/org.nuros.sanar.ejen.svg
     ${PROJECT_SOURCE_DIR}/resources/icons/org.nuros.sanar.ejen-symbolic.svg
     DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+install(FILES ${PROJECT_SOURCE_DIR}/resources/desktop/org.nuros.sanar.ejen.desktop
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES ${PROJECT_SOURCE_DIR}/resources/desktop/org.nuros.sanar.ejen.desktop
+    DESTINATION ${CMAKE_INSTALL_FULL_SYSCONFDIR}/xdg/autostart)

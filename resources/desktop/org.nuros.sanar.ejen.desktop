@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Sanar Ejen
+Name[ru]=Sanar Ejen
+GenericName=Authentication Agent
+GenericName[ru]=Агент аутентификации
+Comment=Polkit authentication agent
+Comment[ru]=Агент аутентификации Polkit
+Exec=sanar-ejen
+Icon=org.nuros.sanar.ejen
+Terminal=false
+NoDisplay=true
+Categories=System;Security;Qt;
+StartupNotify=false
