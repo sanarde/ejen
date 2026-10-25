@@ -16,19 +16,23 @@ Item {
 
         Item {
             width: parent.width
-            height: 40
+            height: 32
+
+            Accessible.role: Accessible.Button
+            Accessible.name: Tr.t("Details")
+            Accessible.onPressAction: root.expanded = !root.expanded
 
             Text {
-                x: 4
                 anchors.verticalCenter: parent.verticalCenter
                 text: Tr.t("Details")
-                color: Theme.primary
-                font.pixelSize: 14
-                font.weight: Font.Medium
+                color: Theme.onSurfaceVariant
+                font.pixelSize: 13
+                font.weight: Font.DemiBold
             }
 
             Icon {
                 anchors.right: parent.right
+                anchors.rightMargin: 4
                 anchors.verticalCenter: parent.verticalCenter
                 name: "expand_more"
                 rotation: root.expanded ? 180 : 0
@@ -48,10 +52,6 @@ Item {
             TapHandler {
                 onTapped: root.expanded = !root.expanded
             }
-
-            Accessible.role: Accessible.Button
-            Accessible.name: Tr.t("Details")
-            Accessible.onPressAction: root.expanded = !root.expanded
         }
 
         Repeater {
@@ -68,6 +68,7 @@ Item {
                     text: parent.modelData.key
                     color: Theme.onSurfaceVariant
                     font.pixelSize: 12
+                    font.weight: Font.Medium
                     elide: Text.ElideRight
                 }
 
