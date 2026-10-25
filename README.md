@@ -21,7 +21,11 @@ cmake --build build
 ./build/src/sanar-ejen
 ```
 
-To install, run `cmake --install build --prefix <prefix>`.
+To install, configure with `-DCMAKE_INSTALL_PREFIX=<prefix>` and run `cmake --install build`. This installs the executable, the icons, the desktop file, the autostart entry, the message catalogs and the AppStream metadata. The autostart entry goes to `<sysconfdir>/xdg/autostart`, which is `/etc/xdg/autostart` for the `/usr` prefix.
+
+## Usage
+
+Sanar Ejen registers as the Polkit authentication agent of the current login session and shows a dialog when a program requests authorization. Only one agent can be registered per session. If another agent is already running (for example the one built into GNOME Shell), Sanar Ejen prints a message and exits with status 1.
 
 ## Acknowledgments
 
