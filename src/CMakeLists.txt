@@ -50,3 +50,7 @@ target_include_directories(sanar-ejen PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/theme 
 target_link_libraries(sanar-ejen PRIVATE Qt6::Core Qt6::Gui Qt6::Quick PolkitQt6-1::Agent)
 
 install(TARGETS sanar-ejen RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES
+    ${PROJECT_SOURCE_DIR}/resources/icons/org.nuros.sanar.ejen.svg
+    ${PROJECT_SOURCE_DIR}/resources/icons/org.nuros.sanar.ejen-symbolic.svg
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
