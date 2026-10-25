@@ -22,6 +22,8 @@ qt_add_qml_module(sanar-ejen
         theme/Icons.cpp
         i18n/Translator.h
         i18n/Translator.cpp
+        agent/AuthAgent.h
+        agent/AuthAgent.cpp
 )
 
 qt_add_resources(sanar-ejen resources
@@ -38,7 +40,7 @@ qt_add_resources(sanar-ejen resources
         ${PROJECT_SOURCE_DIR}/resources/palettes/40-green.json
 )
 
-target_include_directories(sanar-ejen PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/theme ${CMAKE_CURRENT_SOURCE_DIR}/i18n)
+target_include_directories(sanar-ejen PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/theme ${CMAKE_CURRENT_SOURCE_DIR}/i18n ${CMAKE_CURRENT_SOURCE_DIR}/agent)
 
 target_link_libraries(sanar-ejen PRIVATE Qt6::Core Qt6::Gui Qt6::Quick PolkitQt6-1::Agent)
 

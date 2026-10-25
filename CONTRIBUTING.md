@@ -6,6 +6,7 @@ See the Build section of [README.md](README.md).
 
 ## Source layout
 
+- `src/agent`: polkit listener and authentication state.
 - `src/qml`: interface only, no authentication logic.
 
 ## Commits
