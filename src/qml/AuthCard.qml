@@ -9,8 +9,6 @@ Rectangle {
     implicitHeight: column.implicitHeight + 48
     radius: 28
     color: Theme.surfaceHigh
-    border.width: 1
-    border.color: Theme.outlineVariant
 
     ColumnLayout {
         id: column
@@ -21,7 +19,7 @@ Rectangle {
 
         ColumnLayout {
             Layout.fillWidth: true
-            spacing: 8
+            spacing: 16
 
             DragHandler {
                 target: null
@@ -31,9 +29,8 @@ Rectangle {
             Icon {
                 Layout.alignment: Qt.AlignHCenter
                 name: "shield_person"
-                filled: true
                 color: Theme.primary
-                font.pixelSize: 32
+                font.pixelSize: 24
             }
 
             Text {
@@ -41,7 +38,6 @@ Rectangle {
                 text: Tr.t("Authentication required")
                 color: Theme.onSurface
                 font.pixelSize: 24
-                font.weight: Font.Medium
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
             }
@@ -50,8 +46,7 @@ Rectangle {
                 Layout.fillWidth: true
                 text: Agent.message
                 color: Theme.onSurfaceVariant
-                font.pixelSize: 15
-                horizontalAlignment: Text.AlignHCenter
+                font.pixelSize: 14
                 wrapMode: Text.WordWrap
             }
         }
@@ -63,28 +58,35 @@ Rectangle {
             onSelected: index => Agent.identityIndex = index
         }
 
-        PasswordField {
-            id: field
+        ColumnLayout {
             Layout.fillWidth: true
-            enabled: Agent.prompt !== ""
-            echo: Agent.echo
-            error: Agent.failed
-            label: Agent.prompt.trim() === "Password:" || Agent.prompt === "" ? Tr.t("Password")
-                   : Agent.prompt.trim().replace(/:$/, "")
-            onEnabledChanged: if (enabled) {
-                clear()
-                focusInput()
-            }
-            onAccepted: Agent.respond(text)
-        }
+            spacing: 4
 
-        Text {
-            Layout.fillWidth: true
-            visible: Agent.failed
-            text: Tr.t("Authentication failed. Try again.")
-            color: Theme.onErrorContainer
-            font.pixelSize: 14
-            wrapMode: Text.WordWrap
+            PasswordField {
+                id: field
+                Layout.fillWidth: true
+                enabled: Agent.prompt !== ""
+                echo: Agent.echo
+                error: Agent.failed
+                label: Agent.prompt.trim() === "Password:" || Agent.prompt === "" ? Tr.t("Password")
+                       : Agent.prompt.trim().replace(/:$/, "")
+                onEnabledChanged: if (enabled) {
+                    clear()
+                    focusInput()
+                }
+                onAccepted: Agent.respond(text)
+            }
+
+            Text {
+                Layout.fillWidth: true
+                Layout.leftMargin: 16
+                Layout.rightMargin: 16
+                visible: Agent.failed
+                text: Tr.t("Authentication failed. Try again.")
+                color: Theme.onErrorContainer
+                font.pixelSize: 12
+                wrapMode: Text.WordWrap
+            }
         }
 
         Text {
@@ -103,6 +105,7 @@ Rectangle {
 
         RowLayout {
             Layout.fillWidth: true
+            Layout.topMargin: 8
             spacing: 8
 
             Item {
@@ -116,7 +119,6 @@ Rectangle {
 
             DialogButton {
                 text: Tr.t("Authenticate")
-                filled: true
                 enabled: field.enabled
                 onClicked: Agent.respond(field.text)
             }
