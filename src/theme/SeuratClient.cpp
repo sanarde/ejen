@@ -101,6 +101,8 @@ void SeuratClient::apply(const QMap<QString, uint> &scheme)
     for (const Role &role : roles) {
         const auto it = scheme.constFind(QString::fromLatin1(role.name));
         if (it == scheme.constEnd()) {
+            if (!scheme.isEmpty())
+                qWarning("Seurat scheme has no role %s", role.name);
             complete = false;
             break;
         }
