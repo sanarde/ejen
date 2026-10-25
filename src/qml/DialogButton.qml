@@ -1,4 +1,5 @@
 import QtQuick
+import Sanar.Style
 
 Rectangle {
     id: root

@@ -1,4 +1,5 @@
 import QtQuick
+import Sanar.Style
 
 Item {
     id: root

@@ -1,7 +1,7 @@
-#include <QFont>
-#include <QFontDatabase>
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
+
+#include <Style.h>
 
 #include <libintl.h>
 
@@ -19,10 +19,7 @@ int main(int argc, char *argv[])
     bindtextdomain("sanar-ejen", LOCALEDIR);
     bind_textdomain_codeset("sanar-ejen", "UTF-8");
 
-    QFontDatabase::addApplicationFont(":/fonts/MaterialSymbolsRounded.ttf");
-    QFontDatabase::addApplicationFont(":/fonts/MaterialSymbolsRoundedFilled.ttf");
-    const int textFont = QFontDatabase::addApplicationFont(":/fonts/RobotoFlex.ttf");
-    app.setFont(QFont(QFontDatabase::applicationFontFamilies(textFont).value(0)));
+    SanarStyle::init();
 
     QQmlApplicationEngine engine;
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed,

@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import Sanar.Style
 
 Rectangle {
     id: root
