@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sanar-ejen 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-25 09:43+0500\n"
+"POT-Creation-Date: 2026-10-25 10:02+0500\n"
 "PO-Revision-Date: 2026-10-25 09:43+0500\n"
 "Last-Translator: AnmiTaliDev <anmitalidev@nuros.org>\n"
 "Language-Team: Russian\n"
@@ -15,3 +15,43 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: src/qml/AuthCard.qml:41 src/qml/Main.qml:10
+msgid "Authentication required"
+msgstr "Требуется аутентификация"
+
+#: src/qml/AuthCard.qml:72
+msgid "Password"
+msgstr "Пароль"
+
+#: src/qml/AuthCard.qml:84
+msgid "Authentication failed. Try again."
+msgstr "Не удалось пройти аутентификацию. Повторите попытку."
+
+#: src/qml/AuthCard.qml:101
+msgid "Action"
+msgstr "Действие"
+
+#: src/qml/AuthCard.qml:113
+msgid "Cancel"
+msgstr "Отмена"
+
+#: src/qml/AuthCard.qml:118
+msgid "Authenticate"
+msgstr "Подтвердить"
+
+#: src/qml/DetailsSection.qml:24 src/qml/DetailsSection.qml:53
+msgid "Details"
+msgstr "Подробности"
+
+#: src/qml/IdentitySelector.qml:51 src/qml/IdentitySelector.qml:94
+msgid "Authenticating as"
+msgstr "Вход от имени"
+
+#: src/qml/PasswordField.qml:70
+msgid "Hide password"
+msgstr "Скрыть пароль"
+
+#: src/qml/PasswordField.qml:70
+msgid "Show password"
+msgstr "Показать пароль"
