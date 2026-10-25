@@ -11,7 +11,9 @@ qt_add_qml_module(sanar-ejen
     QML_FILES
         qml/Main.qml
         qml/AuthCard.qml
+        qml/DetailsSection.qml
         qml/DialogButton.qml
+        qml/IdentitySelector.qml
         qml/PasswordField.qml
         qml/Icon.qml
         qml/IconButton.qml
