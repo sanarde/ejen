@@ -2,6 +2,7 @@ qt_add_executable(sanar-ejen main.cpp)
 
 target_compile_definitions(sanar-ejen PRIVATE
     PROJECT_VERSION="${PROJECT_VERSION}"
+    LOCALEDIR="${SANAR_EJEN_LOCALEDIR}"
 )
 
 qt_add_qml_module(sanar-ejen
@@ -19,6 +20,8 @@ qt_add_qml_module(sanar-ejen
         theme/Theme.cpp
         theme/Icons.h
         theme/Icons.cpp
+        i18n/Translator.h
+        i18n/Translator.cpp
 )
 
 qt_add_resources(sanar-ejen resources
@@ -35,7 +38,7 @@ qt_add_resources(sanar-ejen resources
         ${PROJECT_SOURCE_DIR}/resources/palettes/40-green.json
 )
 
-target_include_directories(sanar-ejen PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/theme)
+target_include_directories(sanar-ejen PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/theme ${CMAKE_CURRENT_SOURCE_DIR}/i18n)
 
 target_link_libraries(sanar-ejen PRIVATE Qt6::Core Qt6::Gui Qt6::Quick)
 
