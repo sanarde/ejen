@@ -25,6 +25,8 @@ qt_add_qml_module(sanar-ejen
         theme/Theme.cpp
         theme/Icons.h
         theme/Icons.cpp
+        theme/SeuratClient.h
+        theme/SeuratClient.cpp
         i18n/Translator.h
         i18n/Translator.cpp
         agent/AuthAgent.h
