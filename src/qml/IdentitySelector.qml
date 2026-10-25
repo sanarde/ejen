@@ -6,7 +6,6 @@ Item {
     property var names: []
     property int currentIndex: 0
     property bool expanded: false
-    readonly property bool selectable: names.length > 1
 
     signal selected(int index)
 
@@ -42,7 +41,7 @@ Item {
                 anchors.fill: parent
                 radius: 28
                 color: Qt.alpha(Theme.onSurface, 0.08)
-                visible: root.selectable && header.hovered
+                visible: header.hovered
             }
 
             Icon {
@@ -58,8 +57,8 @@ Item {
             Text {
                 anchors.left: glyph.right
                 anchors.leftMargin: 12
-                anchors.right: arrow.visible ? arrow.left : parent.right
-                anchors.rightMargin: arrow.visible ? 8 : 20
+                anchors.right: arrow.left
+                anchors.rightMargin: 8
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.names[root.currentIndex] ?? ""
                 color: Theme.onSurface
@@ -69,7 +68,6 @@ Item {
 
             Icon {
                 id: arrow
-                visible: root.selectable
                 anchors.right: parent.right
                 anchors.rightMargin: 16
                 anchors.verticalCenter: parent.verticalCenter
@@ -86,12 +84,10 @@ Item {
 
             HoverHandler {
                 id: header
-                enabled: root.selectable
                 cursorShape: Qt.PointingHandCursor
             }
 
             TapHandler {
-                enabled: root.selectable
                 onTapped: root.expanded = !root.expanded
             }
         }
