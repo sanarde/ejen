@@ -3,14 +3,13 @@ import QtQuick
 Window {
     width: 420
     height: 300
-    visible: true
+    visible: Agent.active
     title: "Sanar Ejen"
     color: Theme.background
 
-    Icon {
+    Text {
         anchors.centerIn: parent
-        name: "check"
-        color: Theme.primary
-        font.pixelSize: 48
+        text: Agent.message
+        color: Theme.onSurface
     }
 }

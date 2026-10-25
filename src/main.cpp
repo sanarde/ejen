@@ -13,6 +13,7 @@ int main(int argc, char *argv[])
     app.setApplicationName("sanar-ejen");
     app.setApplicationVersion(PROJECT_VERSION);
     app.setDesktopFileName("org.nuros.sanar.ejen");
+    app.setQuitOnLastWindowClosed(false);
 
     setlocale(LC_MESSAGES, "");
     bindtextdomain("sanar-ejen", LOCALEDIR);
