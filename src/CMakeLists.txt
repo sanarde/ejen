@@ -58,3 +58,5 @@ install(FILES ${PROJECT_SOURCE_DIR}/resources/desktop/org.nuros.sanar.ejen.deskt
     DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES ${PROJECT_SOURCE_DIR}/resources/desktop/org.nuros.sanar.ejen.desktop
     DESTINATION ${CMAKE_INSTALL_FULL_SYSCONFDIR}/xdg/autostart)
+install(FILES ${PROJECT_SOURCE_DIR}/resources/desktop/org.nuros.sanar.ejen.metainfo.xml
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
