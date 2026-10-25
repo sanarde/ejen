@@ -8,10 +8,14 @@ The application id is `org.nuros.sanar.ejen`.
 
 ## Dependencies
 
-- Qt 6.8 or newer (Core, Gui, Quick)
+- Qt 6.8 or newer (Core, Gui, Quick, DBus)
 - polkit-qt6 (Core, Agent)
 - CMake 3.21 or newer
 - A C++20 compiler
+
+Optional at run time:
+
+- Sanar Seurat (`seuratd`), for system colors
 
 ## Build
 
@@ -26,6 +30,10 @@ To install, configure with `-DCMAKE_INSTALL_PREFIX=<prefix>` and run `cmake --in
 ## Usage
 
 Sanar Ejen registers as the Polkit authentication agent of the current login session and shows a dialog when a program requests authorization. Only one agent can be registered per session. If another agent is already running (for example the one built into GNOME Shell), Sanar Ejen prints a message and exits with status 1.
+
+## Colors
+
+When `seuratd` is running on the session bus (`org.nuros.sanar.seurat`), Sanar Ejen uses its color scheme and follows changes without a restart. Without the daemon the built-in teal palette is used, in the light or dark variant that matches the system.
 
 ## Acknowledgments
 
