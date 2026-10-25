@@ -5,10 +5,20 @@ Rectangle {
     id: root
 
     required property Window window
+    property bool detailsOpen: false
 
     implicitHeight: column.implicitHeight + 48
     radius: 28
     color: Theme.surface
+
+    Connections {
+        target: Agent
+
+        function onChanged() {
+            if (!Agent.active)
+                root.detailsOpen = false
+        }
+    }
 
     ColumnLayout {
         id: column
@@ -100,6 +110,7 @@ Rectangle {
 
         DetailsSection {
             Layout.fillWidth: true
+            visible: root.detailsOpen
             entries: [{key: Tr.t("Action"), value: Agent.actionId}].concat(Agent.details)
         }
 
@@ -107,6 +118,11 @@ Rectangle {
             Layout.fillWidth: true
             Layout.topMargin: 8
             spacing: 8
+
+            DialogButton {
+                text: Tr.t("Details")
+                onClicked: root.detailsOpen = !root.detailsOpen
+            }
 
             Item {
                 Layout.fillWidth: true
