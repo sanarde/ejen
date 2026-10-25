@@ -15,8 +15,18 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        radius: 16
+        radius: 0
+        topLeftRadius: 4
+        topRightRadius: 4
         color: Theme.surfaceHighest
+    }
+
+    Rectangle {
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        height: 1
+        color: Theme.onSurfaceVariant
     }
 
     Column {
@@ -29,7 +39,9 @@ Item {
 
             Rectangle {
                 anchors.fill: parent
-                radius: 16
+                radius: 0
+                topLeftRadius: 4
+                topRightRadius: 4
                 color: Qt.alpha(Theme.onSurface, 0.08)
                 visible: root.selectable && header.hovered
             }
@@ -38,7 +50,6 @@ Item {
                 x: 16
                 anchors.verticalCenter: parent.verticalCenter
                 name: "person"
-                color: Theme.primary
             }
 
             Column {
@@ -108,8 +119,6 @@ Item {
 
                 Rectangle {
                     anchors.fill: parent
-                    anchors.margins: 4
-                    radius: 12
                     color: option.index === root.currentIndex ? Theme.secondaryContainer
                            : optionHover.hovered ? Qt.alpha(Theme.onSurface, 0.08) : "transparent"
                 }
