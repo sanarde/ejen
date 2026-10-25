@@ -10,18 +10,13 @@
 
 Polkit authentication agent for SanarDE.
 
-The application id is `org.nuros.sanar.ejen`.
-
 ## Dependencies
 
-- Qt 6.8 or newer (Core, Gui, Quick, DBus)
+- Qt 6.8 or newer (Core, Gui, Quick)
+- Sanar Style
 - polkit-qt6 (Core, Agent)
 - CMake 3.21 or newer
 - A C++20 compiler
-
-Optional at run time:
-
-- Sanar Seurat (`seuratd`), for system colors
 
 ## Build
 
@@ -31,6 +26,8 @@ cmake --build build
 ./build/src/sanar-ejen
 ```
 
+If Sanar Style is installed outside the system prefix, pass its prefix with `-DCMAKE_PREFIX_PATH=<prefix>` when configuring and set `QML_IMPORT_PATH=<prefix>/lib/qt6/qml` when running.
+
 To install, configure with `-DCMAKE_INSTALL_PREFIX=<prefix>` and run `cmake --install build`. This installs the executable, the icons, the desktop file, the autostart entry, the message catalogs and the AppStream metadata. The autostart entry goes to `<sysconfdir>/xdg/autostart`, which is `/etc/xdg/autostart` for the `/usr` prefix.
 
 ## Usage
@@ -39,14 +36,7 @@ Sanar Ejen registers as the Polkit authentication agent of the current login ses
 
 ## Colors
 
-When `seuratd` is running on the session bus (`org.nuros.sanar.seurat`), Sanar Ejen uses its color scheme and follows changes without a restart. Without the daemon the built-in teal palette is used, in the light or dark variant that matches the system.
-
-## Acknowledgments
-
-- [Roboto Flex](https://github.com/TypeNetwork/Roboto-Flex), SIL Open Font License 1.1
-- [Material Symbols](https://github.com/google/material-design-icons), Apache License 2.0
-
-Font files and license texts are in `resources/fonts`. The icon font is a subset; to change the icon set, edit `tools/icon-names.txt` and run `tools/subset-icons.sh` with the full font and codepoints file.
+Colors and fonts come from Sanar Style. See its documentation for the Seurat integration and for custom palettes.
 
 ## Links
 
