@@ -5,4 +5,5 @@ Window {
     height: 300
     visible: true
     title: "Sanar Ejen"
+    color: Theme.background
 }
