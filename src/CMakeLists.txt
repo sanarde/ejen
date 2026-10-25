@@ -47,7 +47,7 @@ qt_add_resources(sanar-ejen resources
 
 target_include_directories(sanar-ejen PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/theme ${CMAKE_CURRENT_SOURCE_DIR}/i18n ${CMAKE_CURRENT_SOURCE_DIR}/agent)
 
-target_link_libraries(sanar-ejen PRIVATE Qt6::Core Qt6::Gui Qt6::Quick PolkitQt6-1::Agent)
+target_link_libraries(sanar-ejen PRIVATE Qt6::Core Qt6::Gui Qt6::Quick Qt6::DBus PolkitQt6-1::Agent)
 
 install(TARGETS sanar-ejen RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES
