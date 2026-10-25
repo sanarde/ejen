@@ -9,6 +9,7 @@ The application id is `org.nuros.sanar.ejen`.
 ## Dependencies
 
 - Qt 6.8 or newer (Core, Gui, Quick)
+- polkit-qt6 (Core, Agent)
 - CMake 3.21 or newer
 - A C++20 compiler
 
