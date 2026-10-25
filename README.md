@@ -1,5 +1,11 @@
 # Sanar Ejen
 
+> [!NOTE]
+> **Repository Mirrors**
+>
+> - **git.nuros.org** ([sanarde/ejen](https://git.nuros.org/sanarde/ejen)): primary, self-hosted Forgejo instance, accounts restricted to the core team.
+> - **GitHub** ([sanarde/ejen](https://github.com/sanarde/ejen)): mirror for external contributors. Issues and Pull Requests opened here are welcome and are reviewed and processed by the core team.
+
 ## About
 
 Polkit authentication agent for SanarDE.
