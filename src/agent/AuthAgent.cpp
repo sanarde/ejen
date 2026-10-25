@@ -67,8 +67,11 @@ void AuthAgent::initiateAuthentication(const QString &actionId,
     m_names = names;
     m_index = current;
     m_details.clear();
-    for (const QString &key : details.keys())
+    for (const QString &key : details.keys()) {
+        if (key.startsWith(u"polkit."))
+            continue;
         m_details.append(QVariantMap{{"key", key}, {"value", details.lookup(key)}});
+    }
     startSession();
 }
 
