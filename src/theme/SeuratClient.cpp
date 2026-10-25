@@ -66,6 +66,7 @@ void SeuratClient::fetch()
                                                        QStringLiteral("GetScheme"));
     call.setAutoStartService(false);
     auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(call), this);
+    watcher->setProperty("serial", m_serial);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, &SeuratClient::onReply);
 }
 
@@ -73,11 +74,14 @@ void SeuratClient::onReply(QDBusPendingCallWatcher *watcher)
 {
     const QDBusPendingReply<QMap<QString, uint>> reply = *watcher;
     watcher->deleteLater();
+    if (watcher->property("serial").toUInt() != m_serial)
+        return;
     apply(reply.isError() ? QMap<QString, uint>() : reply.value());
 }
 
 void SeuratClient::onOwnerChanged(const QString &, const QString &, const QString &newOwner)
 {
+    ++m_serial;
     if (newOwner.isEmpty())
         apply({});
     else
@@ -86,6 +90,7 @@ void SeuratClient::onOwnerChanged(const QString &, const QString &, const QStrin
 
 void SeuratClient::onSchemeChanged(const QMap<QString, uint> &scheme)
 {
+    ++m_serial;
     apply(scheme);
 }
 

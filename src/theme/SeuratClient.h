@@ -33,5 +33,6 @@ private:
 
     QDBusServiceWatcher m_watcher;
     ColorSet m_colors = {};
+    uint m_serial = 0;
     bool m_available = false;
 };
