@@ -126,8 +126,9 @@ Rectangle {
             Layout.topMargin: 8
             spacing: 8
 
-            DialogButton {
+            Button {
                 text: Tr.t("Details")
+                tonal: true
                 onClicked: root.detailsOpen = !root.detailsOpen
             }
 
@@ -135,14 +136,14 @@ Rectangle {
                 Layout.fillWidth: true
             }
 
-            DialogButton {
+            Button {
                 text: Tr.t("Cancel")
+                tonal: true
                 onClicked: Agent.cancel()
             }
 
-            DialogButton {
+            Button {
                 text: Tr.t("Authenticate")
-                filled: true
                 enabled: field.enabled
                 onClicked: Agent.respond(field.text)
             }
